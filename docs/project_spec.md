@@ -20,7 +20,8 @@ This app will NEVER use draft orders or duplicate variants. It uses Shopify Func
 ## 2. Core Architecture & Tech Stack
 - **Framework:** Shopify CLI + React Router / Remix App Template.
 - **Frontend / Admin UI:** React, Polaris v12 components, and Tailwind CSS for custom utility styling.
-- **Backend / Database:** Prisma with Neon Postgres (`DATABASE_URL` / `DIRECT_URL`) for session and install tracking.
+- **Backend / Database:** Prisma with Neon Postgres as the active production database (`DATABASE_URL` pooled / `DIRECT_URL` unpooled) for session and install tracking. Production `DATABASE_URL` includes `&connect_timeout=15&pool_timeout=15`.
+- **Pricing:** $29 USD/month via Shopify Billing API, 7-day free trial, Essential B2B Plan.
 - **Validation & Business Logic:** Shopify Functions (TypeScript API) executed natively in the WebAssembly checkout pipeline.
 - **Data State:** Merchant configuration (target tag, discount %, MOV amount, payment toggle) MUST be saved as a stringified JSON object to `appInstallation` Metafields. The stateless Functions read these metafields at checkout.
 
@@ -77,3 +78,9 @@ Generate the extension: `npm run shopify app generate extension` -> `Payment cus
 - **No Draft Orders or Duplicate Variants:** Do NOT use the Admin REST or GraphQL APIs to create draft orders or duplicate products to circumvent checkout. All logic must occur via the native Shopify Functions listed above.
 - **Fail-Open Architecture:** If any function crashes, throws an exception, or encounters missing metafield data, it must return an empty array (e.g., `{ errors: [] }` or `{ operations: [] }`) to ensure standard retail checkouts are never accidentally frozen.
 - **Tailwind Setup:** Ensure `tailwind.config.js` is properly initialized to wrap Polaris components without breaking standard Shopify App Bridge iframe styles.
+
+---
+
+## 5. Environments & Post-Launch Branching
+- **v1 (current):** One production app config (`shopify.app.toml`) and the production Neon database. No parallel dev app config or Neon dev branch.
+- **Deferred to v1.1:** Creating a parallel dev app config (`shopify.app.dev.toml`) and a copy-on-write Neon dev branch. Start this work only when v1.1 bug fixes or features begin.

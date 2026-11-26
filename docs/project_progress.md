@@ -1,6 +1,32 @@
 # Wholesale & B2B Toolkit — plan and tracker
 
-Last updated: 2026-11-03. Status: **Vercel deploy live** at `https://wholesale-neuron.vercel.app`. GitHub is `https://github.com/suneuron-labs/wholesale-neuron` with author `suneuron-labs`. 2026-11-03: database switched from Supabase to Neon (`DATABASE_URL` / `DIRECT_URL`). Pushed `main` to GitHub (`2c74259..fc90590`), then `4f7f81d` (URL restore, dev auto-update off, `.cline` / `.gemini` / `.mcp.json` committed); remote `main` verified at `4f7f81d`. 2026-11-03: Shopify app URL restored to production `https://wholesale.suneuron.com`. `automatically_update_urls_on_dev` set to `false` in `shopify.app.toml`. `shopify app deploy --allow-updates` released `wholesaleneuron-4` (version 1192786624513). Live URL responds. Reinstall verification on the dev store is not yet confirmed. 2026-11-03: root `vitest` pinned to `^3.2.4` (installed 3.2.7) to clear the Vitest 5.0.2 config-load error. Root suite passes: 11 files, 72 tests. Extension `test` scripts changed to `vitest run`. Extension test harnesses now run the Shopify CLI build and info from each extension folder. Full `npm test` green: root 72 tests, pricing 3, minimum-order 2, payment-methods 2. 2026-11-03: user tested the app and confirmed the Neon migration works and the latest app is live in production. 2026-10-09: first Vercel build warned that `vercelPreset()` was missing; closed by adding `@vercel/react-router` and `react-router.config.ts`. Next: reinstall on the dev store and run the production billing check.
+Last updated: 2026-11-26. Status: **Vercel deploy live** at `https://wholesale-neuron.vercel.app`. GitHub is `https://github.com/suneuron-labs/wholesale-neuron` with author `suneuron-labs`. 2026-11-03: database switched from Supabase to Neon (`DATABASE_URL` / `DIRECT_URL`). Pushed `main` to GitHub (`2c74259..fc90590`), then `4f7f81d` (URL restore, dev auto-update off, `.cline` / `.gemini` / `.mcp.json` committed); remote `main` verified at `4f7f81d`. 2026-11-03: Shopify app URL restored to production `https://wholesale.suneuron.com`. `automatically_update_urls_on_dev` set to `false` in `shopify.app.toml`. `shopify app deploy --allow-updates` released `wholesaleneuron-4` (version 1192786624513). Live URL responds. Reinstall verification on the dev store is not yet confirmed. 2026-11-03: root `vitest` pinned to `^3.2.4` (installed 3.2.7) to clear the Vitest 5.0.2 config-load error. Root suite passes: 11 files, 72 tests. Extension `test` scripts changed to `vitest run`. Extension test harnesses now run the Shopify CLI build and info from each extension folder. Full `npm test` green: root 72 tests, pricing 3, minimum-order 2, payment-methods 2. 2026-11-03: user tested the app and confirmed the Neon migration works and the latest app is live in production. 2026-10-09: first Vercel build warned that `vercelPreset()` was missing; closed by adding `@vercel/react-router` and `react-router.config.ts`. Next: reinstall on the dev store and run the production billing check.
+2026-11-10: Branch `feature/post-launch-landing` (uncommitted). Landing page: manual shop-domain form replaced with a "Available on the Shopify App Store" link; YouTube walkthrough section added with a 16:9 placeholder until `YOUTUBE_EMBED_URL` is set; header/blog CTAs now read "Install on Shopify" and link to `SHOPIFY_APP_URL` (both in `app/components/marketing/launch-config.ts`; `SHOPIFY_APP_URL` set to `https://apps.shopify.com/wholesaleneuron`, `YOUTUBE_EMBED_URL` still empty). No commit or push.
+
+
+
+## 2026-11-26 — Pre-public milestones
+
+### Completed
+
+- [x] **Shopify App Store approval.** Published in Limited visibility.
+- [x] **Migration from Supabase to Neon Postgres.** Production `DATABASE_URL` uses `&connect_timeout=15&pool_timeout=15`.
+- [x] **Live Shopify IP allowlist enforcement.** AS14618 and AS16509, US-only.
+- [x] **Neon reviewer test-row cleanup.** Reviewer test rows removed from Neon.
+- [x] **Suneuron Vercel billing setup.** $10 metered overage alert configured.
+
+### Remaining pre-public tasks
+
+- [ ] **Finalize the 3-minute YouTube demo video.**
+- [ ] **Publish the PAS-framework blog post** on `wholesale.suneuron.com`.
+- [ ] **Configure Google Search Console and VideoObject schema.**
+- [ ] **Switch App Store visibility to public.**
+
+## 2026-11-19 — Completed
+
+- **Billing redirect loop fixed and verified in production.** Verification accepts active Live and Test subscriptions for the plan. Charge creation requests Test for Partner Development / non-production and Live for other production stores. Verified end-to-end: uninstall/reinstall, cancel gating, approve entry, and settings save/reload. The temporary `SIMULATE_STAFF_STORE` switch was removed. Diagnostic `billing_check` log kept (`event`, `partnerDevelopment`, `verifyIsTest`, `requestIsTest`).
+- **Vercel migration.** wholesale-neuron moved to the new Suneuron Vercel Pro Trial team. The 14-day trial rolls to paid Pro on **Dec 3, 2026**. `https://wholesale.suneuron.com` loads publicly over HTTPS.
+- **Neon cold-start fix.** Production `DATABASE_URL` in Vercel now includes `connect_timeout=15` and `pool_timeout=15` (Prisma v6). Verified a clean cold-start wake from Neon Idle to Active with zero `PrismaClientInitializationError` in logs.
 
 ## Locked decisions (2026-09-28)
 

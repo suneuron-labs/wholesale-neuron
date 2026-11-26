@@ -1,28 +1,18 @@
----
-alwaysApply: false
----
 
-## 1.a User instructions (standing)
+## 1 Build philosophy (mandatory)
 
-- Follow `.cursor/rules/shopify.mdc` for App Store architecture, GraphQL, webhooks, privacy, Polaris, Shopify Billing, and automated tests.
-- Product requirements live in `.cursor/spec-plans/app-spec.md`.
-- Build plan, progress, open questions, and session memory live in `.cursor/spec-plans/plan-and-tracker.md`. Read that file at the start of each session and update it as decisions lock.
-- Implementation starts only after the user says to build. Support contact is `support@wholesale.suneuron.com`. Brand name is WholesaleNeuron. The Partner app exists, distribution is Public, and slices 0 through 2 are coded. Later slices stay pending until the user says to build them (see the plan tracker).
-
-## 1.b Build philosophy (mandatory)
-
-Test first on every slice. Do not write production code for a behavior until a failing automated test exists for it.
+TDD - Test first on every slice. Do not write production code for a behavior until a failing automated test exists for it.
 
 1. **Write the test first.** Unit or route test that fails for the behavior in this slice.
 2. **Build the minimum code** that makes that test pass. Refactor only while the suite stays green.
-3. **Run the full automated suite** (`npm test` or the project equivalent). If anything fails, fix it and re-run until every automated test passes.
-4. **Hand over to the user** only after the suite is green. The handover includes a detailed manual test script: exact steps, what to click or type, and the expected result for each case. Manual Shopify Admin / checkout checks are in addition to the automated suite. They do not replace it.
+3. **Hand over to the user** only after the test is green. 
 
 Do not say a slice is done while any automated test is failing. Do not ask the user to manually verify code that has not passed `npm test`.
 
 ## 2. API Operations & GraphQL Standards (No REST)
+
 - **Authentication Helper:** Always authenticate requests via:
-  ```typescript
+```typescript
   const { admin, session } = await shopify.authenticate.admin(request);
 
 ```
@@ -115,7 +105,7 @@ Document this in EmptyState / support copy if merchants (or you) might confuse C
 
 ## 6. Database Schema & Prisma Rules
 
-* **Local Database:** Use Neon Postgres only, via `DATABASE_URL` (pooled) and `DIRECT_URL` (unpooled). Do not add a local SQLite database.
+* **Local Database:** Use Neon Postgres only, via `DATABASE_URL` (pooled) and `DIRECT_URL` (unpooled). Production `DATABASE_URL` includes `&connect_timeout=15&pool_timeout=15`. Do not add a local SQLite database. Supabase is retired.
 * **Portability:** Prefer standard Prisma field types so migrations apply cleanly to Neon Postgres.
 * **Standard Audit Log Model Template:**
 ```prisma
@@ -174,6 +164,7 @@ model OrderAuditLog {
 ## 8. Configuration & Scopes Discipline
 
 * App permissions (scopes) and subscriptions are declarative. Maintain them in `shopify.app.toml`.
+* Post-launch branching (deferred to v1.1): creating a parallel dev app config (`shopify.app.dev.toml`) and a copy-on-write Neon dev branch starts only when v1.1 bug fixes or features begin. v1 uses the single production config and production Neon database.
 * When implementing a feature requiring new scopes (e.g., `read_orders, write_orders`), prompt the user to:
 1. Update the `scopes` string in `shopify.app.toml`.
 2. Restart the dev process with `npm run dev -- --reset` to trigger scope re-authorization in the test store.
@@ -194,7 +185,7 @@ When looking up API schemas, component props, or webhook payloads, rely on these
 
 It covers about **90% of core technical compliance and architecture**, but it is missing one non-negotiable commercial requirement: **The Shopify Billing API**.
 
-If your goal is to charge merchants $29 to $49/month, Shopify strictly forbids external payment processors (Stripe, Lemon Squeezy, PayPal) for apps listed on their App Store. Apps that include external payment links face immediate rejection. All recurring fees must be billed directly through Shopify's Native Billing API.
+If your goal is to charge merchants $29/month (WholesaleNeuron: $29 USD, 7-day trial), Shopify strictly forbids external payment processors (Stripe, Lemon Squeezy, PayPal) for apps listed on their App Store. Apps that include external payment links face immediate rejection. All recurring fees must be billed directly through Shopify's Native Billing API.
 
 ---
 
@@ -286,6 +277,7 @@ Apply these on **every** new app scaffold (learned from VIP Order Tagger):
 ### D. Billing config checklist
 
 - Plans declared in `shopify.server.ts` with `BillingInterval.Every30Days` (or Annual), `USD`, trial days.
+- WholesaleNeuron plan: Essential B2B Plan, $29 USD every 30 days, 7-day trial.
 - `isTest: true` on development stores / non-production.
 - Never ship production builds that rely on the public-distribution bypass.
 
