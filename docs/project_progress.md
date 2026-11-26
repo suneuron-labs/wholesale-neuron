@@ -9,18 +9,21 @@ Last updated: 2026-11-26. Status: **Vercel deploy live** at `https://wholesale-n
 
 ### Completed
 
-- [x] **Shopify App Store approval.** Published in Limited visibility.
-- [x] **Migration from Supabase to Neon Postgres.** Production `DATABASE_URL` uses `&connect_timeout=15&pool_timeout=15`.
-- [x] **Live Shopify IP allowlist enforcement.** AS14618 and AS16509, US-only.
-- [x] **Neon reviewer test-row cleanup.** Reviewer test rows removed from Neon.
-- [x] **Suneuron Vercel billing setup.** $10 metered overage alert configured.
+- [x] **Shopify App Store approval.** `Published` in `Limited visibility`, `$29/month` with 7-day free trial.
+- [x] **Database migration from Supabase to Neon Postgres.** Production `DATABASE_URL` uses `&connect_timeout=15&pool_timeout=15`. Reviewer test rows removed from Neon.
+- [x] **Live Shopify IP allowlist enforcement.** `AS14618` and `AS16509`, US-only.
+- [x] **Suneuron Vercel Pro billing and $10 metered overage alert.** Configured.
+- [x] **Local documentation updated.** `docs/project_progress.md`, `docs/project_spec.md`, `docs/shopify.md`, `AGENTS.md`.
+- [x] **Landing page and PAS-framework blog post live** on `wholesale.suneuron.com`.
 
-### Remaining pre-public tasks
+### Sequential Launch Roadmap (Execute in Order)
 
-- [ ] **Finalize the 3-minute YouTube demo video.**
-- [ ] **Publish the PAS-framework blog post** on `wholesale.suneuron.com`.
-- [ ] **Configure Google Search Console and VideoObject schema.**
-- [ ] **Switch App Store visibility to public.**
+1. [ ] **Record, edit, and publish the 6-minute YouTube walkthrough:** Record the full 6-minute end-to-end setup and checkout walkthrough, edit in CapCut, and upload to YouTube as a Public video with `00:00` chapter timestamps, captions, and custom thumbnail.
+2. [ ] **Update `wholesale.suneuron.com` (landing page + blog) with live video and App Store CTAs:** Replace the `"Video coming soon!!"` placeholder card on the blog with the responsive 6-minute YouTube embed (`VideoObject` JSON-LD) and add an embed/anchor below the hero on the landing page; replace the paused `Shop domain` / `Log in / Install` hero form with a primary `Install on Shopify App Store` CTA button (`7-day free trial, then $29/month • Zero theme code edits • Cancel anytime` + `Watch 6-Min Walkthrough ↓`); convert all four `Request Early Access` buttons (landing header, blog header, blog bottom orange banner, blog sticky bar) to live install CTAs pointing to the `apps.shopify.com` listing URL; verify FAQ #5 copy matches the single-tier Standard (`$29/mo`) vs. upcoming Pro plan.
+3. [ ] **Audit App Store listing & switch visibility to Public:** In Shopify Partner Dashboard under App Store listing, attach the public YouTube demo URL, verify copy, screenshots, and `$29/month` (7-day trial) details, and click `Make fully visible`.
+4. [ ] **Complete Google Search Console & Video SEO setup:** Verify `wholesale.suneuron.com` in GSC, confirm canonicals and `VideoObject` JSON-LD, submit `sitemap.xml`, and request indexing on the landing page and blog URLs.
+5. [ ] **Execute targeted early-adoption outreach:** Engage Shopify Community Forum threads, competitor app review pain points, and boutique Shopify agencies, onboarding the first 10 Founding Merchant Cohort stores via recurring Partner Dashboard App Credits.
+6. [ ] **Monitor live logs, API stability, and indexing (Week 1):** Check Dev Dashboard logs, Vercel function usage/alerts, and GSC Video indexing over the first 7 days post-launch.
 
 ## 2026-11-19 — Completed
 
