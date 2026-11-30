@@ -8,16 +8,26 @@ import { redirect } from "react-router";
 import { SiteFooter } from "../../components/marketing/SiteFooter";
 import { SiteHeader } from "../../components/marketing/SiteHeader";
 import { usePageSeo } from "../../components/marketing/usePageSeo";
+import { buildVideoObject } from "../../components/marketing/video-schema";
 import { login } from "../../shopify.server";
 import { loginErrorMessage } from "./error.server";
 
 import styles from "./styles.module.css";
 
 const APP_STORE_URL = "https://apps.shopify.com/wholesaleneuron";
+const VIDEO_TITLE =
+  "How to Set Up Shopify Wholesale Without Shopify Plus | WholesaleNeuron";
+// rel=0 limits related videos to the same channel; modestbranding trims the YouTube logo bar.
+const VIDEO_EMBED =
+  "https://www.youtube-nocookie.com/embed/zVuLoIFfP8o?rel=0&modestbranding=1&playsinline=1";
 const PAGE_TITLE =
   "WholesaleNeuron | Shopify B2B & Multi-Tier Wholesale App";
 const PAGE_DESCRIPTION =
   "Set up Shopify B2B in less than a minute without the Plus upgrade. Automate wholesale checkout with tags and bypass native 3-tier limits with our upcoming unlimited tiers Pro plan.";
+const structuredData = {
+  "@context": "https://schema.org",
+  ...buildVideoObject(),
+};
 
 export const meta: MetaFunction = () => {
   return [
@@ -47,6 +57,10 @@ export default function App() {
 
   return (
     <div className={styles.index}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <SiteHeader
         active="home"
         ctaLabel="Install App"
@@ -83,6 +97,28 @@ export default function App() {
           Note: The current Standard plan ($29/mo) supports one global wholesale
           tier. Unlimited multi-tier PRO plan coming soon!
         </p>
+        <section
+          className={styles.videoSection}
+          aria-labelledby="walkthrough-heading"
+        >
+          <h2 id="walkthrough-heading" className={styles.videoHeading}>
+            See WholesaleNeuron in Action
+          </h2>
+          <p className={styles.videoCaption}>
+            Configure B2B discounts, minimum orders, and approved payment methods in under a minute, without Shopify Plus.
+          </p>
+          <div className={styles.videoWrap}>
+            <iframe
+              className={styles.videoIframe}
+              src={VIDEO_EMBED}
+              title={VIDEO_TITLE}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </section>
         <div className={styles.planSections}>
           <section className={styles.planSection} aria-labelledby="standard-plan-heading">
             <div className={styles.planSectionHeader}>

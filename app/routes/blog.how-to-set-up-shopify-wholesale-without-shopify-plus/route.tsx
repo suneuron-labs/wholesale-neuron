@@ -3,6 +3,7 @@ import type { MetaFunction } from "react-router";
 import { SiteFooter } from "../../components/marketing/SiteFooter";
 import { SiteHeader } from "../../components/marketing/SiteHeader";
 import { usePageSeo } from "../../components/marketing/usePageSeo";
+import { buildVideoObject } from "../../components/marketing/video-schema";
 import { FaqAccordion, type FaqItem } from "./FaqAccordion";
 import { ScreenshotFigure } from "./ScreenshotFigure";
 import { SupportCallout } from "./SupportCallout";
@@ -18,8 +19,11 @@ const DESCRIPTION =
   "Learn how to bypass Shopify Plus and native B2B complexities. Manage wholesale customers with simple tags and beat the 3-tier limit with our soon-to-launch unlimited tiers Pro plan.";
 const DATE_PUBLISHED = "2026-10-20";
 const DATE_MODIFIED = "2026-10-26";
+const VIDEO_TITLE =
+  "How to Set Up Shopify Wholesale Without Shopify Plus | WholesaleNeuron";
+// rel=0 limits related videos to the same channel; modestbranding trims the YouTube logo bar.
 const VIDEO_EMBED =
-  "https://www.youtube-nocookie.com/embed/PLACEHOLDER_VIDEO_ID";
+  "https://www.youtube-nocookie.com/embed/zVuLoIFfP8o?rel=0&modestbranding=1&playsinline=1";
 
 const FAQ_ITEMS: FaqItem[] = [
   {
@@ -117,11 +121,12 @@ const structuredData = {
           text:
             item.answerText ??
             (typeof item.answer === "string" ? item.answer : ""),
-        },
-      })),
-    },
-  ],
-};
+          },
+        })),
+      },
+      buildVideoObject(),
+    ],
+  };
 
 export const meta: MetaFunction = () => {
   return [
@@ -453,43 +458,15 @@ export default function WholesaleSetupGuide() {
             filtering.
           </p>
           <div className={styles.videoWrap}>
-            {VIDEO_EMBED.includes("PLACEHOLDER_VIDEO_ID") ? (
-              <div
-                className={styles.videoPlaceholder}
-                role="img"
-                aria-label="Video coming soon"
-              >
-                <span className={styles.videoSoonBadge}>Coming soon</span>
-                <div className={styles.playIcon} aria-hidden="true">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <strong className={styles.videoSoonTitle}>
-                  Video coming soon!!
-                </strong>
-                <p>
-                  We&apos;re filming the full WholesaleNeuron walkthrough.
-                  Check back shortly—or request early access and we&apos;ll
-                  walk you through live.
-                </p>
-              </div>
-            ) : (
-              <iframe
-                className={styles.videoIframe}
-                src={VIDEO_EMBED}
-                title="How to set up Shopify wholesale with WholesaleNeuron"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            )}
+            <iframe
+              className={styles.videoIframe}
+              src={VIDEO_EMBED}
+              title={VIDEO_TITLE}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
         </section>
 

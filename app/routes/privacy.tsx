@@ -79,7 +79,11 @@ export default function PrivacyPolicy() {
 
   return (
     <div style={styles.page}>
-      <SiteHeader active="privacy" />
+      <SiteHeader
+        active="privacy"
+        ctaLabel="Install App"
+        ctaHref="https://apps.shopify.com/wholesaleneuron"
+      />
       <main style={styles.main}>
         <article style={styles.card}>
           <h1 style={styles.title}>Privacy Policy</h1>
