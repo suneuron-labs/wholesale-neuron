@@ -3,9 +3,8 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "react-router";
-import { redirect, Form, useActionData, useLoaderData } from "react-router";
+import { redirect } from "react-router";
 
-import { USE_TEMP_EARLY_ACCESS_CTA } from "../../components/marketing/cta";
 import { SiteFooter } from "../../components/marketing/SiteFooter";
 import { SiteHeader } from "../../components/marketing/SiteHeader";
 import { usePageSeo } from "../../components/marketing/usePageSeo";
@@ -14,6 +13,7 @@ import { loginErrorMessage } from "./error.server";
 
 import styles from "./styles.module.css";
 
+const APP_STORE_URL = "https://apps.shopify.com/wholesaleneuron";
 const PAGE_TITLE =
   "WholesaleNeuron | Shopify B2B & Multi-Tier Wholesale App";
 const PAGE_DESCRIPTION =
@@ -43,15 +43,15 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 export default function App() {
-  const { showForm } = useLoaderData<typeof loader>();
-  const actionData = useActionData<typeof action>();
-  const errors = actionData?.errors;
-
   usePageSeo(PAGE_TITLE, PAGE_DESCRIPTION);
 
   return (
     <div className={styles.index}>
-      <SiteHeader active="home" />
+      <SiteHeader
+        active="home"
+        ctaLabel="Install App"
+        ctaHref={APP_STORE_URL}
+      />
 
       <div className={styles.content}>
         <h1 className={styles.heading}>
@@ -65,46 +65,20 @@ export default function App() {
           alternative: just add a tag to any standard customer account to
           instantly automate B2B discounts, minimums, and payment methods.
         </p>
-        {showForm && (
-          <Form
-            className={`${styles.form} ${USE_TEMP_EARLY_ACCESS_CTA ? styles.formDisabled : ""}`}
-            method="post"
-            onSubmit={(event) => {
-              if (USE_TEMP_EARLY_ACCESS_CTA) {
-                event.preventDefault();
-              }
-            }}
+        <div className={styles.installWrap}>
+          <a
+            className={styles.installCta}
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <div className={styles.field}>
-              <label className={styles.label} htmlFor="shop">
-                Shop domain
-              </label>
-              <div className={styles.controls}>
-                <input
-                  id="shop"
-                  className={styles.input}
-                  type="text"
-                  name="shop"
-                  disabled={USE_TEMP_EARLY_ACCESS_CTA}
-                  aria-disabled={USE_TEMP_EARLY_ACCESS_CTA}
-                />
-                <button
-                  className={styles.button}
-                  type="submit"
-                  disabled={USE_TEMP_EARLY_ACCESS_CTA}
-                  aria-disabled={USE_TEMP_EARLY_ACCESS_CTA}
-                >
-                  Log in / Install
-                </button>
-              </div>
-              <span className={styles.hint}>
-                {USE_TEMP_EARLY_ACCESS_CTA
-                  ? "Install is paused — use Request Early Access above."
-                  : (errors?.shop ?? "e.g., your-store.myshopify.com")}
-              </span>
-            </div>
-          </Form>
-        )}
+            Install on Shopify App Store
+          </a>
+          <p className={styles.installCaption}>
+            7-day free trial, then $29/month • Zero theme code edits • Cancel
+            anytime
+          </p>
+        </div>
         <p className={styles.planNote}>
           Note: The current Standard plan ($29/mo) supports one global wholesale
           tier. Unlimited multi-tier PRO plan coming soon!

@@ -14,13 +14,21 @@ export const BLOG_GUIDE_PATH =
 type SiteHeaderProps = {
   active?: "home" | "blog" | "privacy";
   showInstallCta?: boolean;
+  /** Optional override for the header CTA; opens in a new tab when set. */
+  ctaLabel?: string;
+  ctaHref?: string;
 };
 
 export function SiteHeader({
   active,
   showInstallCta = true,
+  ctaLabel,
+  ctaHref,
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const resolvedCtaLabel = ctaLabel ?? primaryCtaLabel;
+  const resolvedCtaHref = ctaHref ?? primaryCtaHref;
+  const resolvedCtaExternal = ctaHref ? true : primaryCtaIsExternal;
 
   const navLinks = (
     <>
@@ -41,13 +49,13 @@ export function SiteHeader({
       {showInstallCta ? (
         <a
           className={styles.headerCta}
-          href={primaryCtaHref}
-          {...(primaryCtaIsExternal
+          href={resolvedCtaHref}
+          {...(resolvedCtaExternal
             ? { target: "_blank", rel: "noopener noreferrer" }
             : {})}
           onClick={() => setMenuOpen(false)}
         >
-          {primaryCtaLabel}
+          {resolvedCtaLabel}
         </a>
       ) : null}
     </>

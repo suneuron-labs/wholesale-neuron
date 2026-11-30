@@ -1,10 +1,5 @@
 import type { MetaFunction } from "react-router";
 
-import {
-  blogCtaHref,
-  blogCtaLabel,
-  primaryCtaIsExternal,
-} from "../../components/marketing/cta";
 import { SiteFooter } from "../../components/marketing/SiteFooter";
 import { SiteHeader } from "../../components/marketing/SiteHeader";
 import { usePageSeo } from "../../components/marketing/usePageSeo";
@@ -13,6 +8,8 @@ import { ScreenshotFigure } from "./ScreenshotFigure";
 import { SupportCallout } from "./SupportCallout";
 import styles from "./styles.module.css";
 
+const APP_STORE_URL = "https://apps.shopify.com/wholesaleneuron";
+const INSTALL_CTA_LABEL = "Start Free Trial";
 const CANONICAL =
   "https://wholesale.suneuron.com/blog/how-to-set-up-shopify-wholesale-without-shopify-plus";
 const TITLE =
@@ -50,9 +47,9 @@ const FAQ_ITEMS: FaqItem[] = [
       "Can I set up different discount tiers for different customer groups (e.g., Gold, Silver, Bronze)?",
     answer: (
       <>
-        Currently, the $29/mo Standard plan supports a single tier rule set per
-        store. However, our soon to be launched <strong>Pro Plan</strong> will
-        unlock{" "}
+        Today, the $29/mo Standard plan supports one global wholesale tier per
+        store. Unlimited multi-tier support is coming in our{" "}
+        <strong>Pro Plan</strong>, which will unlock{" "}
         <strong className={styles.tableNoteAccent}>
           unlimited tag-based tiers
         </strong>
@@ -77,7 +74,7 @@ const FAQ_ITEMS: FaqItem[] = [
       </>
     ),
     answerText:
-      "Currently, the $29/mo Standard plan supports a single tier rule set per store. However, our soon to be launched Pro Plan will unlock unlimited tag-based tiers—completely bypassing Shopify's native 3-tier restriction. You get infinite pricing flexibility without the $2,500/mo Shopify Plus upgrade, and without the headache of managing separate price lists and Company Profiles. Want a custom deal for one VIP? Give them a unique tag. Want 100+ buyers on a Gold tier? Apply the same \"Gold\" tag to all of them. It's the same simple setup with zero store bloat. If you want early access to the Pro Plan, email support@wholesale.suneuron.com to join the waitlist.",
+      "Today, the $29/mo Standard plan supports one global wholesale tier per store. Unlimited multi-tier support is coming in our Pro Plan, which will unlock unlimited tag-based tiers—completely bypassing Shopify's native 3-tier restriction. You get infinite pricing flexibility without the $2,500/mo Shopify Plus upgrade, and without the headache of managing separate price lists and Company Profiles. Want a custom deal for one VIP? Give them a unique tag. Want 100+ buyers on a Gold tier? Apply the same \"Gold\" tag to all of them. It's the same simple setup with zero store bloat. If you want early access to the Pro Plan, email support@wholesale.suneuron.com to join the waitlist.",
   },
 ];
 
@@ -173,7 +170,11 @@ export default function WholesaleSetupGuide() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <SiteHeader active="blog" />
+      <SiteHeader
+        active="blog"
+        ctaLabel="Install App"
+        ctaHref={APP_STORE_URL}
+      />
 
       <main className={styles.main}>
         <aside className={styles.banner} aria-label="Founding Merchant Program">
@@ -184,8 +185,8 @@ export default function WholesaleSetupGuide() {
           <p className={styles.bannerBody}>
             We are onboarding our first 10 stores with 100% Free Lifetime Access
             to WholesaleNeuron in exchange for onboarding feedback and feature
-            requests. Install today and message us via in-app support to claim
-            your spot.
+            requests. Install today and email support@wholesale.suneuron.com to
+            claim your spot.
           </p>
         </aside>
 
@@ -510,12 +511,11 @@ export default function WholesaleSetupGuide() {
           </p>
           <a
             className={styles.ctaButton}
-            href={blogCtaHref}
-            {...(primaryCtaIsExternal
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {blogCtaLabel}
+            {INSTALL_CTA_LABEL}
           </a>
         </section>
       </main>
@@ -531,12 +531,11 @@ export default function WholesaleSetupGuide() {
           </p>
           <a
             className={styles.stickyButton}
-            href={blogCtaHref}
-            {...(primaryCtaIsExternal
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {blogCtaLabel}
+            {INSTALL_CTA_LABEL}
           </a>
         </div>
       </div>
